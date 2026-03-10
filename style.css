@@ -1,0 +1,311 @@
+:root {
+    --bg-color: #0d0e15;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a5b1;
+    --accent-1: #4facfe;
+    --accent-2: #00f2fe;
+    --accent-3: #f093fb;
+    --accent-4: #f5576c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+/* Fondo Animado (Blobs) */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.blob {
+    position: absolute;
+    filter: blur(80px);
+    border-radius: 50%;
+    opacity: 0.5;
+    animation: float 10s infinite ease-in-out alternate;
+}
+
+.shape1 {
+    width: 400px;
+    height: 400px;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+    top: -100px;
+    left: -100px;
+}
+
+.shape2 {
+    width: 500px;
+    height: 500px;
+    background: linear-gradient(135deg, var(--accent-3), var(--accent-4));
+    bottom: -200px;
+    right: -100px;
+    animation-delay: -5s;
+}
+
+.shape3 {
+    width: 300px;
+    height: 300px;
+    background: rgba(79, 172, 254, 0.3);
+    top: 40%;
+    left: 30%;
+    animation-duration: 15s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, 50px) scale(1.1);
+    }
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    z-index: 10;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.gradient-text {
+    background: linear-gradient(to right, var(--accent-1), var(--accent-3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+    margin-bottom: 20px;
+}
+
+.use-case-badge {
+    display: inline-block;
+    background: rgba(79, 172, 254, 0.1);
+    border: 1px solid rgba(79, 172, 254, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.use-case-badge:hover {
+    background: rgba(79, 172, 254, 0.2);
+    border-color: rgba(79, 172, 254, 0.5);
+    transform: translateY(-2px);
+}
+
+.badge-icon {
+    margin-right: 8px;
+    font-size: 1.1rem;
+}
+
+/* Contenedor del Diagrama */
+.diagram-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 120px 200px;
+    /* Aumentado para dar espacio al texto */
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    max-width: 1200px;
+    /* Ampliado para mejor lectura */
+    margin-bottom: 100px;
+}
+
+/* Efecto Glassmorphism */
+.node {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    width: 400px;
+    /* Ampliado para el nuevo texto */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.node::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transform: skewX(-20deg);
+    transition: 0.5s;
+}
+
+.node:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(0, 242, 254, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.node:hover::before {
+    left: 200%;
+}
+
+.icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    font-weight: 600;
+    color: var(--accent-1);
+}
+
+.description {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    line-height: 1.5;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Elementos adicionales ocultos por defecto */
+.relation,
+.example {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.relation {
+    background: rgba(240, 147, 251, 0.1);
+    border-left: 3px solid var(--accent-3);
+    padding: 0 12px;
+    border-radius: 0 8px 8px 0;
+    color: #e2e8f0;
+}
+
+.example {
+    background: rgba(79, 172, 254, 0.1);
+    border-left: 3px solid var(--accent-1);
+    padding: 0 12px;
+    border-radius: 0 8px 8px 0;
+    color: #cbd5e1;
+}
+
+/* Hover effects para mostrar el contenido */
+.node:hover .relation {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.node:hover .example {
+    opacity: 1;
+    transform: translateY(0);
+    height: auto;
+    padding: 12px;
+    margin-top: 10px;
+}
+
+/* Posiciones en el Grid */
+#wrapper-datos {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#wrapper-modelo {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#wrapper-funcion {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#wrapper-algoritmo {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+@media (max-width: 1000px) {
+    .diagram-container {
+        grid-template-columns: 1fr;
+        gap: 60px;
+    }
+
+    .node {
+        width: 100%;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    #wrapper-datos {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #wrapper-modelo {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    #wrapper-funcion {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #wrapper-algoritmo {
+        grid-column: 1;
+        grid-row: 4;
+    }
+}

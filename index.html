@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Aprendizaje Automático</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="blob shape1"></div>
+        <div class="blob shape2"></div>
+        <div class="blob shape3"></div>
+    </div>
+
+    <header class="header">
+        <h1 class="title">SISTEMA DE <span class="gradient-text">APRENDIZAJE AUTOMÁTICO</span></h1>
+        <p class="subtitle">Descubre cómo interactúan los componentes fundamentales de un modelo de IA.</p>
+        <div class="use-case-badge">
+            <span class="badge-icon">🌿</span>
+            <strong>Caso de Estudio:</strong> Detección de Fitopatologías (Roya) en Cultivos de Café mediante drones.
+        </div>
+    </header>
+
+    <main class="diagram-container">
+        <!-- Nodos Principales -->
+        <div class="node-wrapper" id="wrapper-datos">
+            <div class="node" id="node-datos">
+                <div class="icon">📊</div>
+                <h2>1. Datos (La Experiencia)</h2>
+                <p class="description">Constituyen la materia prima del sistema. Representan el conjunto de información
+                    empírica a partir del cual el sistema descubrirá patrones.</p>
+                <div class="relation">
+                    <strong>Relación lógica:</strong><br>
+                    Se introducen en el Modelo para que este comience a procesar la información.
+                </div>
+                <div class="example">
+                    <strong>Ejemplo integrado:</strong><br>
+                    Un banco de imágenes fotográficas capturadas por drones sobre plantaciones, clasificadas manualmente
+                    según la presencia de patógenos.
+                </div>
+            </div>
+        </div>
+
+        <div class="node-wrapper" id="wrapper-modelo">
+            <div class="node" id="node-modelo">
+                <div class="icon">🧠</div>
+                <h2>2. Modelo (Espacio de Hipótesis)</h2>
+                <p class="description">Es la estructura matemática o aproximación funcional elegida para resolver el
+                    problema. Define los límites de lo que el sistema puede aprender.</p>
+                <div class="relation">
+                    <strong>Relación lógica:</strong><br>
+                    Toma los datos, realiza una inferencia (predicción) y envía ese resultado a la Función Objetivo.
+                </div>
+                <div class="example">
+                    <strong>Ejemplo integrado:</strong><br>
+                    Una Red Neuronal Convolucional (CNN) diseñada para extraer características visuales de las hojas.
+                </div>
+            </div>
+        </div>
+
+        <!-- Se ha cambiado el orden en el grid para que visualmente se mantenga el flujo -->
+        <div class="node-wrapper" id="wrapper-funcion">
+            <div class="node" id="node-funcion">
+                <div class="icon">🎯</div>
+                <h2>3. Función Objetivo (Métrica)</h2>
+                <p class="description">También conocida como función de coste o pérdida, es la ecuación matemática que
+                    cuantifica qué tan alejadas están las predicciones del modelo respecto a la realidad de los datos.
+                </p>
+                <div class="relation">
+                    <strong>Relación lógica:</strong><br>
+                    Al calcular el error, envía esta "señal de equivocación" al Algoritmo para indicarle qué tanto debe
+                    corregirse.
+                </div>
+                <div class="example">
+                    <strong>Ejemplo integrado:</strong><br>
+                    La función de entropía cruzada, que penaliza fuertemente al modelo si clasifica una hoja sana como
+                    enferma con alta probabilidad.
+                </div>
+            </div>
+        </div>
+
+        <div class="node-wrapper" id="wrapper-algoritmo">
+            <div class="node" id="node-algoritmo">
+                <div class="icon">⚙️</div>
+                <h2>4. Algoritmo de Aprendizaje</h2>
+                <p class="description">Es el mecanismo heurístico o matemático que dicta cómo debe cambiar el modelo
+                    para mejorar el proceso de optimización.</p>
+                <div class="relation">
+                    <strong>Relación lógica:</strong><br>
+                    Basándose en la retroalimentación de la Función Objetivo, ajusta iterativamente los parámetros
+                    internos (pesos) del Modelo, cerrando así el ciclo.
+                </div>
+                <div class="example">
+                    <strong>Ejemplo integrado:</strong><br>
+                    El algoritmo de optimización Adam, programado en librerías de Python, iterando sobre los datos para
+                    minimizar la entropía cruzada.
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- LeaderLine CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/leader-line-new@1.1.9/leader-line.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
